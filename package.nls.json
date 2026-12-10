@@ -1,0 +1,13 @@
+{
+  "description": "Shows STL changes in 3D, color-coded, from Git Graph and VS Code Git diffs",
+  "command.enableGitGraph": "Enable STL Diffs in Git Graph",
+  "command.disableGitGraph": "Disable Git Graph Integration",
+  "config.defaultMode": "Initial comparison mode.",
+  "config.defaultMode.triangle": "Match triangles one to one (fast; best for added or removed parts).",
+  "config.defaultMode.distance": "Measure the distance between the two meshes (robust to re-triangulation; best for moved or resized features).",
+  "config.tolerance": "Distance threshold for treating geometry as changed, in STL units (usually mm).",
+  "config.replaceGitGraphTextDiff": "When Git Graph opens an STL diff as (garbled) text, close it and open the 3D diff view instead.",
+  "config.originalSide": "What to show on the left (old) side of VS Code's built-in diff view.",
+  "config.originalSide.old": "Only the old model.",
+  "config.originalSide.diff": "The same diff view as the right side."
+}

@@ -3,6 +3,8 @@
 !dist/webview.js
 !images/icon.png
 !package.json
+!package.nls.json
+!package.nls.ja.json
 !README.md
 !CHANGELOG.md
 !LICENSE

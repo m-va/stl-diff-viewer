@@ -1,7 +1,7 @@
 {
   "name": "stl-diff-viewer",
   "displayName": "STL Diff Viewer",
-  "description": "Git Graph / Git の差分表示で STL ファイルの変更箇所を色分けして 3D 表示します (3D STL diff viewer for Git Graph and Git)",
+  "description": "%description%",
   "version": "0.1.0",
   "publisher": "m-va",
   "author": "m-va",
@@ -39,12 +39,12 @@
     "commands": [
       {
         "command": "stlDiffViewer.enableGitGraph",
-        "title": "Git Graph で STL の差分を開けるようにする",
+        "title": "%command.enableGitGraph%",
         "category": "STL Diff Viewer"
       },
       {
         "command": "stlDiffViewer.disableGitGraph",
-        "title": "Git Graph 連携を解除",
+        "title": "%command.disableGitGraph%",
         "category": "STL Diff Viewer"
       }
     ],
@@ -53,8 +53,12 @@
         "viewType": "stlDiffViewer.viewer",
         "displayName": "STL Diff Viewer",
         "selector": [
-          { "filenamePattern": "*.stl" },
-          { "filenamePattern": "*.STL" }
+          {
+            "filenamePattern": "*.stl"
+          },
+          {
+            "filenamePattern": "*.STL"
+          }
         ],
         "priority": "default"
       }
@@ -64,25 +68,39 @@
       "properties": {
         "stlDiffViewer.defaultMode": {
           "type": "string",
-          "enum": ["triangle", "distance"],
+          "enum": [
+            "triangle",
+            "distance"
+          ],
           "default": "distance",
-          "description": "差分の判定方法の初期値。triangle = 三角形の一致判定、distance = 形状間の距離判定"
+          "description": "%config.defaultMode%",
+          "enumDescriptions": [
+            "%config.defaultMode.triangle%",
+            "%config.defaultMode.distance%"
+          ]
         },
         "stlDiffViewer.tolerance": {
           "type": "number",
           "default": 0.01,
-          "description": "差分とみなす距離のしきい値（STL の単位、通常 mm）"
+          "description": "%config.tolerance%"
         },
         "stlDiffViewer.replaceGitGraphTextDiff": {
           "type": "boolean",
           "default": true,
-          "description": "Git Graph で STL の差分がテキスト（文字化け）で開いたとき、自動で閉じて 3D の差分画面に差し替える"
+          "description": "%config.replaceGitGraphTextDiff%"
         },
         "stlDiffViewer.originalSide": {
           "type": "string",
-          "enum": ["old", "diff"],
+          "enum": [
+            "old",
+            "diff"
+          ],
           "default": "old",
-          "description": "差分画面の左側（変更前）の表示内容。old = 変更前モデルのみ、diff = 右側と同じ差分表示"
+          "description": "%config.originalSide%",
+          "enumDescriptions": [
+            "%config.originalSide.old%",
+            "%config.originalSide.diff%"
+          ]
         }
       }
     }

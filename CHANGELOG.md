@@ -2,12 +2,12 @@
 
 ## 0.1.0
 
-最初の公開版。
+Initial release.
 
-- STL を 3D 表示するカスタムエディタ（エクスプローラーや VS Code 標準の Git の差分から開ける）
-- 変更前と変更後を 1 つのビューに重ね、追加（緑）・削除（赤）・変更なし（半透明グレー）を色分け
-- 判定方法を 2 種類から選択: 距離（形状のずれ）／三角形の一致。許容差はツールバーで変更可
-- Git Graph との連携
-  - STL を差分の取れるファイルとして扱わせるコマンド（リポジトリのローカル設定のみ変更）
-  - Git Graph が開く STL のテキスト差分タブを、3D の差分画面に自動で差し替え
-- Git LFS で管理された STL に対応
+- Custom editor that shows STL files in 3D (opens from the Explorer and from VS Code's built-in Git diffs)
+- Overlays the old and new versions in one view: added (green), removed (red), unchanged (translucent gray)
+- Two comparison modes: distance (geometric deviation) and triangle match. The tolerance can be changed from the toolbar
+- Git Graph integration
+  - Command that makes STL files diffable for Git Graph (changes only the repository's local settings)
+  - Automatically replaces the STL text diff tabs that Git Graph opens with the 3D diff view
+- Supports STL files stored in Git LFS

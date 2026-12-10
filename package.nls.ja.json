@@ -1,0 +1,13 @@
+{
+  "description": "Git Graph / Git の差分表示で STL ファイルの変更箇所を色分けして 3D 表示します",
+  "command.enableGitGraph": "Git Graph で STL の差分を開けるようにする",
+  "command.disableGitGraph": "Git Graph 連携を解除",
+  "config.defaultMode": "差分の判定方法の初期値。",
+  "config.defaultMode.triangle": "三角形の一致で判定（高速。部品の追加・削除向き）",
+  "config.defaultMode.distance": "形状間の距離で判定（三角形の分割が変わっても誤検出しにくい。移動・寸法変更向き）",
+  "config.tolerance": "差分とみなす距離のしきい値（STL の単位、通常 mm）",
+  "config.replaceGitGraphTextDiff": "Git Graph で STL の差分がテキスト（文字化け）で開いたとき、自動で閉じて 3D の差分画面に差し替える",
+  "config.originalSide": "VS Code 標準の差分画面の左側（変更前）に表示する内容",
+  "config.originalSide.old": "変更前のモデルのみ",
+  "config.originalSide.diff": "右側と同じ差分表示"
+}

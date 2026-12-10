@@ -1,55 +1,54 @@
 # STL Diff Viewer
 
-Git の差分表示で `.stl` を開いたとき、変更前と変更後のモデルを 1 つの 3D ビューに重ね、
-変わった部分だけを色分けして表示する VS Code 拡張機能です。
-[Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph) と VS Code 標準の Git（ソース管理）の差分に対応しています。
+**English** | [日本語](README.ja.md)
 
-> **English summary:** A VS Code extension that shows STL diffs in 3D. When you open an `.stl` diff from Git Graph or VS Code's built-in Git, the old and new models are overlaid in one view, with added geometry in green, removed geometry in red and unchanged parts in translucent gray. For Git Graph, run the command *"STL Diff Viewer: Git Graph で STL の差分を開けるようにする"* once per repository.
+A VS Code extension that shows STL diffs in 3D. When you open an `.stl` diff, the old and new models are overlaid in a single view, and only the parts that changed are colored.
+It works with [Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph) and with VS Code's built-in Git (Source Control) diffs.
 
-- 緑 = 追加された形状、移動した先の形状（変更後）
-- 赤 = 削除された形状、移動する前の形状（変更前）
-- 半透明グレー = 変更なし
+- Green = added geometry, or where geometry moved to (new version)
+- Red = removed geometry, or where geometry moved from (old version)
+- Translucent gray = unchanged
 
-## 判定方法
+## Comparison modes
 
-ツールバーで切り替えられます。許容差（STL の単位、通常 mm）を変えるとその場で再計算します。
+Switch modes from the toolbar. Changing the tolerance (in STL units, usually mm) recalculates the diff immediately.
 
-| モード | 内容 | 向いている変更 |
+| Mode | How it works | Best for |
 |---|---|---|
-| 距離（既定） | 各頂点から相手のメッシュ表面までの最短距離を計算し、許容差を超えた三角形を色付けします。ずれが大きいほど濃い色になります | 寸法の変更、穴の移動など。CAD から書き出し直して三角形の分割が変わっても、誤って差分と判定されにくい |
-| 三角形の一致 | 頂点座標を許容差で丸め、三角形同士を照合します | 部品の追加・削除。高速 |
+| Distance (default) | Computes the shortest distance from each vertex to the other mesh's surface and colors triangles that exceed the tolerance. Larger deviations get stronger colors | Dimension changes, moved holes, etc. Robust when a CAD re-export changes the triangulation |
+| Triangle match | Rounds vertex coordinates to the tolerance and matches triangles one to one | Added or removed parts. Fast |
 
-## 使い方
+## Usage
 
-### エクスプローラー・VS Code 標準の Git から開く
+### From the Explorer or VS Code's built-in Git
 
-`.stl` をクリックすると 3D ビューで開きます。ソース管理ビューで変更された `.stl` をクリックすると、差分が表示されます。
+Click an `.stl` file to open it in the 3D viewer. Click a changed `.stl` in the Source Control view to see the diff.
 
-### Git Graph から開く
+### From Git Graph
 
-Git Graph はバイナリ扱いのファイルの差分をクリックできません。そのため、リポジトリごとに一度だけ次の設定をしてください。
+Git Graph does not let you click diffs of files that Git treats as binary. Run the following once per repository:
 
-1. コマンドパレット（Ctrl+Shift+P）で「**STL Diff Viewer: Git Graph で STL の差分を開けるようにする**」を実行します。
-2. Git Graph の表示を更新し、コミットの `.stl` をクリックします。
+1. Open the Command Palette (Ctrl+Shift+P) and run **"STL Diff Viewer: Enable STL Diffs in Git Graph"**.
+2. Refresh Git Graph and click an `.stl` file in a commit.
 
-このコマンドが変更するのは、そのリポジトリのローカル設定（`.git/info/attributes` と `.git/config`）だけです。コミットされるファイルは変わりません。
-副作用として、ターミナルの `git diff` で STL の中身がそのまま（読めない文字で）表示されるようになります。
-元に戻すには「**STL Diff Viewer: Git Graph 連携を解除**」を実行してください。
+This command only changes the repository's local settings (`.git/info/attributes` and `.git/config`). No committed files are changed.
+As a side effect, `git diff` in a terminal will print the raw (unreadable) contents of STL files.
+To undo it, run **"STL Diff Viewer: Disable Git Graph Integration"**.
 
-Git Graph の差分は VS Code がテキスト差分として開きます。この拡張機能は、STL のテキスト差分タブを見つけると閉じて 3D の差分画面に差し替えます。
+VS Code opens Git Graph's diffs as text diffs. When this extension detects an STL text diff tab, it closes it and opens the 3D diff view instead.
 
-## 設定
+## Settings
 
-| 設定 | 既定値 | 内容 |
+| Setting | Default | Description |
 |---|---|---|
-| `stlDiffViewer.defaultMode` | `distance` | 判定方法の初期値（`distance` / `triangle`） |
-| `stlDiffViewer.tolerance` | `0.01` | 差分とみなす距離のしきい値 |
-| `stlDiffViewer.originalSide` | `old` | VS Code 標準の差分画面の左側に、変更前モデルだけを出すか（`old`）、差分を出すか（`diff`） |
-| `stlDiffViewer.replaceGitGraphTextDiff` | `true` | Git Graph の STL のテキスト差分を 3D の差分画面に差し替える |
+| `stlDiffViewer.defaultMode` | `distance` | Initial comparison mode (`distance` / `triangle`) |
+| `stlDiffViewer.tolerance` | `0.01` | Distance threshold for treating geometry as changed |
+| `stlDiffViewer.originalSide` | `old` | Left side of VS Code's built-in diff view: show only the old model (`old`) or the diff (`diff`) |
+| `stlDiffViewer.replaceGitGraphTextDiff` | `true` | Replace Git Graph's STL text diffs with the 3D diff view |
 
-### 他の STL ビューア拡張と併用する場合
+### Using it alongside another STL viewer extension
 
-どのビューアで開くかを聞かれる場合は、settings.json で既定を指定してください。
+If VS Code asks which viewer to use, set the default in settings.json:
 
 ```json
 "workbench.editorAssociations": {
@@ -57,35 +56,35 @@ Git Graph の差分は VS Code がテキスト差分として開きます。こ�
 }
 ```
 
-## 制限
+## Limitations
 
-- 頂点ごとの距離計算は画面の処理と同じスレッドで行います。数百万三角形の STL では数秒かかることがあります。
-- Git Graph との連携は、Git Graph が差分を開くときに渡すファイル指定の形式に依存しています。Git Graph の更新で形式が変わると動かなくなる可能性があります。
-- この拡張機能は Git Graph とは別のもので、Git Graph の作者とは関係ありません。
+- Per-vertex distances are computed on the same thread as the UI. STL files with millions of triangles can take a few seconds.
+- The Git Graph integration depends on the format of the file URIs that Git Graph uses when it opens a diff. It may stop working if a Git Graph update changes that format.
+- This extension is not affiliated with Git Graph or its author.
 
-## 開発
+## Development
 
 ```powershell
 npm install
 npm run build
 ```
 
-VS Code でこのフォルダを開き、F5（「拡張機能を実行」）で拡張機能開発ホストを起動します。
+Open this folder in VS Code and press F5 ("Run Extension") to start the Extension Development Host.
 
 ```powershell
 npm run package
 ```
 
-で VSIX を作れます。
+builds a VSIX.
 
-- `src/extension.ts`: カスタムエディタ、Git Graph の差分タブの差し替え
-- `src/git.ts`: Git Graph の差分 URI の解析、`git show` でのファイル取得、Git LFS
-- `src/gitGraphSetup.ts`: Git Graph 連携の設定・解除コマンド
-- `webview/diff.ts`: 差分計算（three-mesh-bvh による距離計算）
-- `webview/main.ts`: 3D 表示（three.js）とツールバー
-- `test/make-test-stl.mjs`: テスト用 STL の生成（`node test/make-test-stl.mjs test/out`）
-- `test/harness.html` + `test/serve.mjs`: VS Code の外で表示を確認するページ（`node test/serve.mjs` → `http://127.0.0.1:5179/test/harness.html?case=diff|single|added&mode=distance|triangle`）
+- `src/extension.ts`: custom editor, replacing Git Graph's diff tabs
+- `src/git.ts`: parsing Git Graph's diff URIs, reading files with `git show`, Git LFS
+- `src/gitGraphSetup.ts`: commands that enable and disable the Git Graph integration
+- `webview/diff.ts`: diff computation (distance queries with three-mesh-bvh)
+- `webview/main.ts`: 3D view (three.js) and toolbar
+- `test/make-test-stl.mjs`: generates test STL files (`node test/make-test-stl.mjs test/out`)
+- `test/harness.html` + `test/serve.mjs`: a page for checking the view outside VS Code (`node test/serve.mjs` → `http://127.0.0.1:5179/test/harness.html?case=diff|single|added&mode=distance|triangle`)
 
-## ライセンス
+## License
 
-[MIT](LICENSE)。同梱しているライブラリ（three.js、three-mesh-bvh）のライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にあります。
+[MIT](LICENSE). Licenses for the bundled libraries (three.js, three-mesh-bvh) are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
