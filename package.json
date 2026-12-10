@@ -1,0 +1,109 @@
+{
+  "name": "stl-diff-viewer",
+  "displayName": "STL Diff Viewer",
+  "description": "Git Graph / Git の差分表示で STL ファイルの変更箇所を色分けして 3D 表示します (3D STL diff viewer for Git Graph and Git)",
+  "version": "0.1.0",
+  "publisher": "m-va",
+  "author": "m-va",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/m-va/stl-diff-viewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/m-va/stl-diff-viewer/issues"
+  },
+  "homepage": "https://github.com/m-va/stl-diff-viewer#readme",
+  "keywords": [
+    "stl",
+    "3d",
+    "diff",
+    "git",
+    "git graph",
+    "cad",
+    "3d printing"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "stlDiffViewer.enableGitGraph",
+        "title": "Git Graph で STL の差分を開けるようにする",
+        "category": "STL Diff Viewer"
+      },
+      {
+        "command": "stlDiffViewer.disableGitGraph",
+        "title": "Git Graph 連携を解除",
+        "category": "STL Diff Viewer"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "stlDiffViewer.viewer",
+        "displayName": "STL Diff Viewer",
+        "selector": [
+          { "filenamePattern": "*.stl" },
+          { "filenamePattern": "*.STL" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "configuration": {
+      "title": "STL Diff Viewer",
+      "properties": {
+        "stlDiffViewer.defaultMode": {
+          "type": "string",
+          "enum": ["triangle", "distance"],
+          "default": "distance",
+          "description": "差分の判定方法の初期値。triangle = 三角形の一致判定、distance = 形状間の距離判定"
+        },
+        "stlDiffViewer.tolerance": {
+          "type": "number",
+          "default": 0.01,
+          "description": "差分とみなす距離のしきい値（STL の単位、通常 mm）"
+        },
+        "stlDiffViewer.replaceGitGraphTextDiff": {
+          "type": "boolean",
+          "default": true,
+          "description": "Git Graph で STL の差分がテキスト（文字化け）で開いたとき、自動で閉じて 3D の差分画面に差し替える"
+        },
+        "stlDiffViewer.originalSide": {
+          "type": "string",
+          "enum": ["old", "diff"],
+          "default": "old",
+          "description": "差分画面の左側（変更前）の表示内容。old = 変更前モデルのみ、diff = 右側と同じ差分表示"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit -p .",
+    "vscode:prepublish": "npm run build",
+    "package": "npx @vscode/vsce package --no-dependencies",
+    "publish": "npx @vscode/vsce publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/three": "^0.170.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "three-mesh-bvh": "^0.8.3"
+  }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>STL Diff Viewer harness</title>
+<!-- VS Code の外で webview を確認するためのページ。?case=diff|single|added -->
+<style>body { --vscode-editor-background: #1e1e1e; --vscode-foreground: #ccc; }</style>
+</head>
+<body>
+<script>
+  const params = new URLSearchParams(location.search);
+  const testCase = params.get('case') || 'diff';
+  const mode = params.get('mode') || 'distance';
+  const load = async (f) => new Uint8Array(await (await fetch(f)).arrayBuffer());
+  window.acquireVsCodeApi = () => ({
+    async postMessage(m) {
+      if (m.type !== 'ready') return;
+      const settings = { mode, tolerance: 0.01 };
+      const oldF = 'out/' + (params.get('old') || 'v1.stl');
+      const newF = 'out/' + (params.get('new') || 'v2.stl');
+      let msg;
+      if (testCase === 'single') msg = { type: 'single', model: { data: await load(oldF), label: oldF }, settings };
+      else if (testCase === 'added') msg = { type: 'diff', oldModel: { data: null, label: 'なし' }, newModel: { data: await load(newF), label: newF }, settings };
+      else msg = { type: 'diff', oldModel: { data: await load(oldF), label: oldF + ' @ old' }, newModel: { data: await load(newF), label: newF + ' @ new' }, settings };
+      window.postMessage(msg, '*');
+    },
+  });
+</script>
+<script src="../dist/webview.js"></script>
+</body>
+</html>
