@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Marketplace listing, README and changelog are now in English (Japanese README: README.ja.md)
+- Command titles and setting descriptions follow the VS Code display language (English / Japanese)
+
 ## 0.1.0
 
 Initial release.

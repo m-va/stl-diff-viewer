@@ -2,7 +2,7 @@
   "name": "stl-diff-viewer",
   "displayName": "STL Diff Viewer",
   "description": "%description%",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "m-va",
   "author": "m-va",
   "license": "MIT",
